@@ -1,34 +1,29 @@
 <?php
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Models\Topic;
 
 Route::post('/login', function () {
+
     return response()->json([
-        'message' => 'Bejelentkeztél'
+        'message' => 'kapcsolat a backendel'
     ]);
+
 });
 
 Route::get('/test', function () {
+
     return response()->json([
         'status' => 'API működik'
     ]);
+
 });
 
 Route::get('/topics', function () {
 
-    return response()->json([
-        [
-            'id' => 1,
-            'title' => 'Laravel alapok',
-        ],
-        [
-            'id' => 2,
-            'title' => 'React fejlesztés',
-        ],
-        [
-            'id' => 3,
-            'title' => 'Docker használata',
-        ]
-    ]);
+    return response()->json(
+        Topic::all()
+    );
 
 });
